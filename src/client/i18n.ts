@@ -219,11 +219,19 @@ export const CATS: Record<string, Record<Lang, string>> = {
   plants: { bg: 'Растения', en: 'Plants', de: 'Pflanzen' },
   animals: { bg: 'Животни', en: 'Animals', de: 'Tiere' },
   traces: { bg: 'Следи', en: 'Traces', de: 'Spuren' },
+  tools: { bg: 'Сечива', en: 'Tools', de: 'Werkzeuge' },
+  people: { bg: 'Хора', en: 'People', de: 'Menschen' },
+  food: { bg: 'Храна', en: 'Food', de: 'Essen' },
+  crafts: { bg: 'Занаяти', en: 'Crafts', de: 'Handwerk' },
+  art: { bg: 'Изкуство', en: 'Art', de: 'Kunst' },
+  farm: { bg: 'Земеделие', en: 'Farming', de: 'Ackerbau' },
+  home: { bg: 'Дом', en: 'Home', de: 'Zuhause' },
 };
 
 export const CHAPTER_NAMES: Record<string, Record<Lang, string>> = {
   cosmos: { bg: 'Космос', en: 'Cosmos', de: 'Kosmos' },
   earth: { bg: 'Земя', en: 'Earth', de: 'Erde' },
+  stone: { bg: 'Каменна епоха', en: 'Stone Age', de: 'Steinzeit' },
 };
 
 export const TITLE_NAMES: Record<Lang, string[]> = {

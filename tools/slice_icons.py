@@ -22,6 +22,36 @@ def unkey(rgb: np.ndarray) -> np.ndarray:
     return np.dstack([np.clip(col, 0, 1), alpha])
 
 
+def drop_strays(cell: np.ndarray) -> np.ndarray:
+    """Remove small bits at the cell border that belong to a neighbouring icon."""
+    mask = cell[..., 3] > 0.04
+    h, w = mask.shape
+    seen = np.zeros_like(mask)
+    parts = []
+    for y0, x0 in zip(*np.nonzero(mask)):
+        if seen[y0, x0]:
+            continue
+        stack, pix = [(y0, x0)], []
+        seen[y0, x0] = True
+        while stack:
+            y, x = stack.pop()
+            pix.append((y, x))
+            for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and not seen[ny, nx]:
+                    seen[ny, nx] = True
+                    stack.append((ny, nx))
+        parts.append(pix)
+    if len(parts) < 2:
+        return cell
+    big = max(len(p) for p in parts)
+    for pix in parts:
+        ys, xs = zip(*pix)
+        edge = min(ys) == 0 or min(xs) == 0 or max(ys) == h - 1 or max(xs) == w - 1
+        if edge and len(pix) < big * 0.05:
+            cell[ys, xs, 3] = 0
+    return cell
+
+
 def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     size = int(sys.argv[sys.argv.index('--size') + 1]) if '--size' in sys.argv else 256
@@ -36,7 +66,7 @@ def main() -> None:
         if not name:
             continue
         r, c = divmod(i, n)
-        cell = rgba[r * h // n:(r + 1) * h // n, c * w // n:(c + 1) * w // n]
+        cell = drop_strays(rgba[r * h // n:(r + 1) * h // n, c * w // n:(c + 1) * w // n].copy())
         ys, xs = np.where(cell[..., 3] > 0.04)
         if len(xs) == 0:
             print('empty cell', i, name)
